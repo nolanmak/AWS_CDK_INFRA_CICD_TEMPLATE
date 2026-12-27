@@ -32,7 +32,7 @@ class ApiStack(Stack):
         construct_id: str,
         project_name: str = "MyProject",
         resource_suffix: str = "",
-        **kwargs
+        **kwargs,
     ) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
@@ -76,7 +76,9 @@ class ApiStack(Stack):
                 apigateway.IntegrationResponse(
                     status_code="200",
                     response_templates={
-                        "application/json": '{"message": "API Gateway ready for integration"}'
+                        "application/json": (
+                            '{"message": "API Gateway ready for integration"}'
+                        )
                     },
                 )
             ],
@@ -117,9 +119,7 @@ class ApiStack(Stack):
             name=f"{name_prefix}-usage{resource_suffix}",
             description=f"Usage plan for {project_name} API{resource_suffix}",
             throttle=apigateway.ThrottleSettings(rate_limit=100, burst_limit=200),
-            quota=apigateway.QuotaSettings(
-                limit=10000, period=apigateway.Period.DAY
-            ),
+            quota=apigateway.QuotaSettings(limit=10000, period=apigateway.Period.DAY),
             api_stages=[
                 apigateway.UsagePlanPerApiStage(
                     api=self.api,

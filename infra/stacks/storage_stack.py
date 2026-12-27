@@ -1,7 +1,6 @@
 from aws_cdk import (
     Stack,
     aws_s3 as s3,
-    aws_iam as iam,
     Duration,
     RemovalPolicy,
     CfnOutput,
@@ -40,7 +39,7 @@ class StorageStack(Stack):
         resource_suffix: str = "",
         expiration_days: int = 1,
         auth_stack: Optional[Stack] = None,
-        **kwargs
+        **kwargs,
     ) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
