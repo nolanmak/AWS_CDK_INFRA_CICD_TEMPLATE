@@ -36,7 +36,7 @@ class AuthStack(Stack):
         construct_id: str,
         project_name: str = "MyProject",
         resource_suffix: str = "",
-        **kwargs
+        **kwargs,
     ) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
@@ -64,7 +64,10 @@ class AuthStack(Stack):
             # User verification
             user_verification=cognito.UserVerificationConfig(
                 email_subject=f"{project_name} - Verify your email",
-                email_body=f"Thank you for signing up to {project_name}! Your verification code is {{####}}",
+                email_body=(
+                    f"Thank you for signing up to {project_name}! "
+                    "Your verification code is {####}"
+                ),
                 email_style=cognito.VerificationEmailStyle.CODE,
             ),
             # Password policy
@@ -84,7 +87,9 @@ class AuthStack(Stack):
             # Account recovery
             account_recovery=cognito.AccountRecovery.EMAIL_ONLY,
             # Deletion protection
-            removal_policy=RemovalPolicy.DESTROY if resource_suffix else RemovalPolicy.RETAIN,
+            removal_policy=(
+                RemovalPolicy.DESTROY if resource_suffix else RemovalPolicy.RETAIN
+            ),
         )
 
         # =================================================================
@@ -141,7 +146,9 @@ class AuthStack(Stack):
         self.identity_pool = cognito.CfnIdentityPool(
             self,
             f"{project_name}IdentityPool{resource_suffix}",
-            identity_pool_name=f"{name_prefix}_identity_pool{resource_suffix}".replace("-", "_"),
+            identity_pool_name=f"{name_prefix}_identity_pool{resource_suffix}".replace(
+                "-", "_"
+            ),
             allow_unauthenticated_identities=False,
             cognito_identity_providers=[
                 cognito.CfnIdentityPool.CognitoIdentityProviderProperty(
@@ -242,7 +249,10 @@ class AuthStack(Stack):
         CfnOutput(
             self,
             "CognitoHostedUIUrl",
-            value=f"https://{self.user_pool_domain.domain_name}.auth.{self.region}.amazoncognito.com",
+            value=(
+                f"https://{self.user_pool_domain.domain_name}"
+                f".auth.{self.region}.amazoncognito.com"
+            ),
             description="Cognito Hosted UI URL",
             export_name=f"{project_name}-HostedUIUrl{resource_suffix}",
         )

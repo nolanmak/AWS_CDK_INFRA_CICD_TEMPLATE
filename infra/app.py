@@ -5,6 +5,7 @@ AWS CDK Application Entry Point
 This is the main entry point for the AWS CDK application.
 Customize the PROJECT_NAME and stack configurations below.
 """
+
 import os
 from dotenv import load_dotenv
 
