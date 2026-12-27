@@ -1,10 +1,14 @@
-# Dependency updates wait 7 days after a release before Dependabot proposes them,
-# so a compromised version has time to be caught and pulled. Security updates
-# are not delayed.
+# From github-ci-security: keeps SHA-pinned actions current. Written once by
+# apply.sh if the repo has no dependabot.yml; the repo owns it after that, so
+# add its package ecosystems here (npm, cargo, pip...) as it needs them.
+#
+# Updates wait 7 days after a release before Dependabot proposes them, so a
+# compromised version has time to be caught and pulled. Security updates are
+# not delayed.
 version: 2
 updates:
   - package-ecosystem: pip
-    directory: "/infra"
+    directory: /infra
     schedule:
       interval: monthly
     cooldown:
@@ -12,16 +16,14 @@ updates:
     open-pull-requests-limit: 1
     groups:
       all:
-        patterns:
-          - "*"
+        patterns: ["*"]
   - package-ecosystem: github-actions
-    directory: "/"
+    directory: /
     schedule:
       interval: monthly
     cooldown:
       default-days: 7
     open-pull-requests-limit: 1
     groups:
-      all:
-        patterns:
-          - "*"
+      actions:
+        patterns: ["*"]
